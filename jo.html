@@ -1,0 +1,1027 @@
+<!doctype html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Quiz Galáctico — Final</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>
+  
+:root{
+  
+  --bg:#040417;
+  
+  --card-bg: rgba(255,255,255,0.02);
+  
+  --accent1:#7c3aed;
+  
+  --accent2:#06d6a0;
+  
+  --accent3:#ffd166;
+  
+  --text:#e8f6f7;
+  
+  --good:#22c55e;
+  
+  --bad:#ef4444;
+  
+}
+  
+*{box-sizing:border-box}
+  
+html,body{height:100%;margin:0;font-family:"Poppins",system-ui,Arial;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  
+canvas#bg{position:fixed;inset:0;z-index:0;display:block}
+  
+.app{position:relative;z-index:2;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:24px}
+  
+
+  
+/* Card */
+  
+.card{width:100%;max-width:1180px;border-radius:14px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));box-shadow:0 20px 60px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03);display:grid;grid-template-columns:440px 1fr;gap:18px}
+  
+@media(max-width:980px){.card{grid-template-columns:1fr;padding:10px}}
+  
+
+  
+/* Header */
+  
+.header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:6px}
+  
+.brand{display:flex;gap:12px;align-items:center}
+  
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:900;color:#021726}
+  
+.title{margin:0;font-size:18px}
+  
+.subtitle{font-size:13px;color:rgba(255,255,255,0.75)}
+  
+
+  
+/* Left column (wheel) */
+  
+.left{display:flex;flex-direction:column;gap:12px;align-items:center;padding:8px}
+  
+.wheel-frame{width:100%;display:flex;align-items:center;justify-content:center}
+  
+.wheel-box{position:relative;width:420px;height:420px;max-width:92vw;max-height:92vw;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  
+@media(max-width:520px){.wheel-box{width:320px;height:320px}}
+  
+
+  
+svg#wheel{width:100%;height:100%;display:block}
+  
+svg#wheel g{transform-box:fill-box;transform-origin:50% 50%}
+  
+.pointer{position:absolute;top:6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:28px solid #ffffff;z-index:40}
+  
+.center-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:linear-gradient(180deg,#fff,rgba(255,255,255,0.96));display:flex;align-items:center;justify-content:center;font-weight:900;color:#032;z-index:30}
+  
+.controls{display:flex;gap:10px;align-items:center;margin-top:8px}
+  
+.btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:800}
+  
+.btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#021726}
+  
+.btn.ghost{background:rgba(255,255,255,0.02);color:var(--text);border:1px solid rgba(255,255,255,0.03)}
+  
+
+  
+/* Right column (questions) */
+  
+.right{display:flex;flex-direction:column;gap:12px;padding:8px}
+  
+.qcard{border-radius:12px;padding:14px;background:var(--card-bg);min-height:300px;display:flex;flex-direction:column}
+  
+.cat-badge{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg,var(--accent3),var(--accent2));color:#021726;font-weight:800;font-size:13px}
+  
+.question{margin-top:12px;font-size:18px;font-weight:700}
+  
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  
+@media(max-width:520px){.choices{grid-template-columns:1fr}}
+  
+.choice{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;font-weight:700;border:1px solid transparent;transition:all .15s}
+  
+.choice:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.45)}
+  
+.choice.correct{background:linear-gradient(90deg,#bff7d6,#22c55e);color:#032;border-color:rgba(34,197,94,0.12)}
+  
+.choice.wrong{background:linear-gradient(90deg,#ffb4b4,#ef4444);color:#210;border-color:rgba(239,68,68,0.12)}
+  
+.progress{height:8px;background:rgba(255,255,255,0.03);border-radius:8px;overflow:hidden;margin-top:8px}
+  
+.progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent1));transition:width .18s linear}
+  
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-weight:800;color:rgba(255,255,255,0.85)}
+  
+
+  
+/* Right small controls */
+  
+.right-small{display:flex;gap:8px;align-items:center;margin-top:6px}
+  
+
+  
+/* Footer */
+  
+.footer{grid-column:1/-1;text-align:center;color:rgba(255,255,255,0.6);padding-top:6px}
+  
+
+  
+/* small screens */
+  
+@media(max-width:980px){
+  
+  .logo{width:44px;height:44px}
+  
+  .center-btn{width:96px;height:96px}
+  
+}
+  
+</style></head><body><canvas id="bg"></canvas>
+
+<div class="app">  <div class="card" role="application" aria-label="Quiz Galáctico"><header class="header">
+
+  <div class="brand">
+
+    <div class="logo">QG</div>
+
+    <div>
+
+      <h1 class="title">Quiz Galáctico</h1>
+
+      <div class="subtitle">Roleta à esquerda — perguntas à direita. Nível fácil.</div>
+
+    </div>
+
+  </div>
+
+  <div style="display:flex;gap:14px;align-items:center;font-weight:800">
+
+    <div>🏆 <span id="score">0</span></div>
+
+    <div>❤️ <span id="lives">3</span></div>
+
+  </div>
+
+</header>
+
+
+
+<!-- LEFT: wheel -->
+
+<section class="left" aria-hidden="false">
+
+  <div class="wheel-frame">
+
+    <div class="wheel-box" id="wheelBox">
+
+      <svg id="wheel" viewBox="0 0 360 360" role="img" aria-label="Roleta de categorias"></svg>
+
+      <div class="pointer" aria-hidden="true"></div>
+
+      <div class="center-btn" id="centerBtn">GIRAR</div>
+
+    </div>
+
+  </div>
+
+
+
+  <div class="controls">
+
+    <button id="spinBtn" class="btn primary">Girar Roleta</button>
+
+    <button id="againBtn" class="btn ghost" style="display:none">Jogar Novamente</button>
+
+    <button id="muteBtn" class="btn ghost">🔊</button>
+
+  </div>
+
+</section>
+
+
+
+<!-- RIGHT: questions -->
+
+<aside class="right">
+
+  <div class="qcard" aria-live="polite">
+
+    <div><span class="cat-badge" id="catLabel">Categoria: —</span></div>
+
+    <div class="question" id="question">Gire a roleta para receber uma pergunta.</div>
+
+    <div class="choices" id="choices" aria-label="Opções"></div>
+
+    <div class="progress"><i id="timerBar"></i></div>
+
+    <div class="meta"><div>Tempo: <span id="timeLeft">--</span>s</div><div>Streak: <span id="streak">0</span></div></div>
+
+  </div>
+
+
+
+  <div style="display:flex;justify-content:space-between;align-items:center">
+
+    <div style="font-weight:900">Categorias</div>
+
+    <div class="right-small"><button id="restartBtn" class="btn ghost">Reiniciar</button></div>
+
+  </div>
+
+
+
+  <div id="categoryList" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div>
+
+
+
+</aside>
+
+
+
+<div class="footer">Pressione <strong>Espaço</strong> para girar. Toque para ativar som se necessário.</div>
+
+  </div></div><!-- Audio: ambient (animado) + sfx --><audio id="music" src="sons/buckshot roulette.mp3" loop></audio>
+
+<audio id="sfxSpin" src="SONS/roleta-267662.mp3"></audio>
+
+<audio id="sfxRight" src="SONS/successed-295058.mp3"></audio>
+
+<audio id="sfxWrong" src="SONS/fail-144746.mp3"></audio>
+
+<script>
+  
+/* ===========================
+  
+   Background: galaxy + stars (mantido idêntico)
+  
+   =========================== */
+  
+const canvas = document.getElementById('bg');
+  
+const ctx = canvas.getContext('2d');
+  
+let W,H,stars=[];
+  
+function resizeBG(){
+  
+  const dpr = window.devicePixelRatio || 1;
+  
+  W = canvas.width = window.innerWidth * dpr;
+  
+  H = canvas.height = window.innerHeight * dpr;
+  
+  canvas.style.width = window.innerWidth + 'px';
+  
+  canvas.style.height = window.innerHeight + 'px';
+  
+  const count = Math.max(60, Math.floor((window.innerWidth * window.innerHeight)/12000));
+  
+  stars = [];
+  
+  for(let i=0;i<count;i++){
+  
+    stars.push({
+  
+      x: Math.random()*W,
+  
+      y: Math.random()*H,
+  
+      r: (Math.random()*1.6 + 0.4) * dpr,
+  
+      a: Math.random(),
+  
+      vx: (Math.random()-0.5)*0.02 * dpr,
+  
+      vy: - (0.02 + Math.random()*0.06) * dpr,
+  
+      tw: Math.random()*0.02
+  
+    });
+  
+  }
+  
+}
+  
+function drawBG(){
+  
+  const g = ctx.createLinearGradient(0,0,W,H);
+  
+  g.addColorStop(0,'#020217');
+  
+  g.addColorStop(1,'#040418');
+  
+  ctx.fillStyle = g;
+  
+  ctx.fillRect(0,0,W,H);
+  
+
+  
+  for(let i=0;i<5;i++){
+  
+    const gx = (i+1) * W / 6 + Math.sin((Date.now()/6000)+(i*1.2))*W*0.03;
+  
+    const gy = H * (0.12 + (i%2)*0.6);
+  
+    const rg = Math.max(W,H) * 0.25 * (0.25 + Math.random()*0.35);
+  
+    const grad = ctx.createRadialGradient(gx,gy,0,gx,gy,rg);
+  
+    grad.addColorStop(0, i%2===0 ? 'rgba(124,58,237,0.06)' : 'rgba(6,214,160,0.04)');
+  
+    grad.addColorStop(1, 'rgba(2,6,23,0)');
+  
+    ctx.fillStyle = grad;
+  
+    ctx.fillRect(gx-rg,gy-rg,rg*2,rg*2);
+  
+  }
+  
+
+  
+  for(const s of stars){
+  
+    s.x += s.vx;
+  
+    s.y += s.vy;
+  
+    s.a += (Math.random()-0.5)*s.tw;
+  
+    if(s.a < 0.2) s.a = 0.2;
+  
+    if(s.a > 1) s.a = 1;
+  
+    if(s.y < -50) s.y = H + 50;
+  
+    if(s.x < -50) s.x = W + 50;
+  
+    if(s.x > W + 50) s.x = -50;
+  
+    ctx.beginPath();
+  
+    ctx.globalAlpha = s.a;
+  
+    const rad = s.r;
+  
+    const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, rad*3);
+  
+    grad.addColorStop(0, 'rgba(255,255,255,1)');
+  
+    grad.addColorStop(0.2, 'rgba(255,255,255,0.6)');
+  
+    grad.addColorStop(1, 'rgba(255,255,255,0)');
+  
+    ctx.fillStyle = grad;
+  
+    ctx.fillRect(s.x-rad*3, s.y-rad*3, rad*6, rad*6);
+  
+  }
+  
+  requestAnimationFrame(drawBG);
+  
+}
+  
+window.addEventListener('resize', ()=>{ resizeBG(); });
+  
+resizeBG(); drawBG();
+  
+
+  
+/* ===========================
+  
+   QUESTIONS — NÍVEL FÁCIL (6 categorias × 5 perguntas)
+  
+   =========================== */
+  
+const QUESTIONS = [
+  
+  // Redes e Internet (5 - Fácil)
+  
+  {id:101,cat:'Redes',q:'O que é "Wi-Fi"?',opts:['Luz que ilumina o computador','Conexão sem fio à internet','Tipo de cabo de rede','Nome de um navegador'],a:1},
+  
+  {id:102,cat:'Redes',q:'Qual ícone geralmente representa uma conexão com a internet?',opts:['Uma nuvem','Um relâmpago','Um globo 🌐','Um cadeado'],a:2},
+  
+  {id:103,cat:'Redes',q:'O que é um "navegador"?',opts:['Programa para acessar sites (ex: Chrome, Edge)','Cabo que liga o computador à internet','Tipo de impressora','Antivírus'],a:0},
+  
+  {id:104,cat:'Redes',q:'Qual desses é um provedor de e-mail gratuito?',opts:['Microsoft Word','Google Gmail','Adobe Photoshop','Windows Explorer'],a:1},
+  
+  {id:105,cat:'Redes',q:'O que significa "www" em um endereço web?',opts:['World Wide Web','Windows Web Work','Wireless Web World','Web Without Wires'],a:0},
+  
+
+  
+  // Programação (5 - Fácil)
+  
+  {id:201,cat:'Programação',q:'O que é uma "variável" em programação?',opts:['Um erro no código','Um valor que pode mudar de nome','Um nome que guarda um valor (ex: idade = 25)','Um tipo de computador'],a:2},
+  
+  {id:202,cat:'Programação',q:'Qual símbolo é usado para comentários em muitas linguagens (ex: Python)?',opts:['//','##','""','/* */'],a:1},
+  
+  {id:203,cat:'Programação',q:'O que é um "algoritmo"?',opts:['Um tipo de mouse','Uma sequência de passos para resolver um problema','Um jogo de computador','Um arquivo de imagem'],a:1},
+  
+  {id:204,cat:'Programação',q:'Qual linguagem é muito usada para páginas web (junto com HTML e CSS)?',opts:['JavaScript','C++','Java','Python'],a:0},
+  
+  {id:205,cat:'Programação',q:'O que é um "bug"?',opts:['Um inseto real no computador','Um erro ou falha no programa','Um tipo de vírus','Um software de edição'],a:1},
+  
+
+  
+  // Sistemas Operacionais (5 - Fácil)
+  
+  {id:301,cat:'S.O',q:'Qual é o sistema operacional mais usado em computadores pessoais?',opts:['Android','iOS','Windows','Linux'],a:2},
+  
+  {id:302,cat:'S.O',q:'O que é a "área de trabalho" (desktop)?',opts:['O teclado do computador','A tela principal onde ficam ícones e pastas','O monitor','O gabinete do PC'],a:1},
+  
+  {id:303,cat:'S.O',q:'O que faz o botão "Iniciar" no Windows?',opts:['Desliga o computador','Abre um menu com programas e configurações','Aumenta o volume','Abre a calculadora'],a:1},
+  
+  {id:304,cat:'S.O',q:'Qual sistema operacional é usado em iPhones?',opts:['Android','Windows','macOS','iOS'],a:3},
+  
+  {id:305,cat:'S.O',q:'O que é uma "janela" no computador?',opts:['Parte do gabinete','Um quadrado na tela que mostra um programa aberto','Um tipo de arquivo','Um erro de sistema'],a:1},
+  
+
+  
+  // Segurança da Informação (5 - Fácil)
+  
+  {id:401,cat:'Segurança',q:'O que é um "antivírus"?',opts:['Programa que protege contra vírus e malwares','Vacina para humanos','Software para editar fotos','Tipo de senha'],a:0},
+  
+  {id:402,cat:'Segurança',q:'Qual é uma boa prática para senhas?',opts:['Usar "123456" em todos os sites','Compartilhar com amigos','Usar senhas diferentes e fortes para cada conta','Usar apenas letras minúsculas'],a:2},
+  
+  {id:403,cat:'Segurança ',q:'O que é "malware"?',opts:['Um tipo de música','Software malicioso (vírus, spyware etc)','Atualização do Windows','Nome de um navegador'],a:1},
+  
+  {id:404,cat:'Segurança ',q:'O que indica um site seguro no navegador?',opts:['Um ícone de cadeado 🔒 na barra de endereços','A cor vermelha na janela','Muitos anúncios','URL que começa com "http://" (sem "s")'],a:0},
+  
+  {id:405,cat:'Segurança ',q:'Qual ação é perigosa?',opts:['Clicar em links suspeitos de e-mails desconhecidos','Atualizar o sistema operacional','Usar antivírus','Criar cópias de segurança'],a:0},
+  
+
+  
+  // Hardware (5 - Fácil)
+  
+  {id:501,cat:'Hardware',q:'Qual componente mostra as imagens na tela?',opts:['Teclado','Mouse','Monitor','Fone de ouvido'],a:2},
+  
+  {id:502,cat:'Hardware',q:'O que é o "mouse"?',opts:['Um dispositivo para clicar e mover o cursor','Um tipo de teclado','Um cabo de rede','Um software'],a:0},
+  
+  {id:503,cat:'Hardware',q:'Onde ficam armazenados os arquivos do computador?',opts:['Na memória RAM','No processador','No disco rígido (HD) ou SSD','No monitor'],a:2},
+  
+  {id:504,cat:'Hardware',q:'Qual peça é conhecida como "cérebro" do computador?',opts:['Memória RAM','Disco rígido','Processador (CPU)','Placa de vídeo'],a:2},
+  
+  {id:505,cat:'Hardware',q:'O que é um "pendrive"?',opts:['Um tipo de teclado','Um dispositivo portátil para guardar arquivos','Um mouse sem fio','Um cabo HDMI'],a:1},
+  
+
+  
+  // Bancos de Dados (5 - Fácil)
+  
+  {id:601,cat:'B.D',q:'O que é um "banco de dados"?',opts:['Um arquivo de texto simples','Um lugar organizado para guardar muitas informações (como em apps e sites)','Um tipo de vírus','Um software de edição de vídeo'],a:1},
+  
+  {id:602,cat:'B.D',q:'Qual símbolo termina comandos SQL (como SELECT)?',opts:['Ponto (.)','Vírgula (,)','Ponto e vírgula (;)','Dois pontos (:)'],a:2},
+  
+  {id:603,cat:'B.D',q:'O que é uma "tabela" em um banco de dados?',opts:['Uma peça de mobiliário','Um conjunto de dados organizados em linhas e colunas (ex: alunos, produtos)','Um tipo de gráfico','Um erro de digitação'],a:1},
+  
+  {id:604,cat:'B.D',q:'Qual comando SQL é usado para ver dados?',opts:['INSERT','DELETE','UPDATE','SELECT'],a:3},
+  
+  {id:605,cat:'B.D',q:'O que é um "registro" (ou linha)?',opts:['Um som gravado','Um conjunto completo de informações sobre um item (ex: dados de um aluno)','Um tipo de arquivo','Um erro no sistema'],a:1}
+  
+];
+  
+
+  
+/* ===========================
+  
+   State & elements (mantido idêntico)
+  
+   =========================== */
+  
+const CATEGORIES = ['Redes','Programação','S.O','Segurança','Hardware','B.D'];
+  
+const wheelSvg = document.getElementById('wheel');
+  
+const spinBtn = document.getElementById('spinBtn');
+  
+const againBtn = document.getElementById('againBtn');
+  
+const muteBtn = document.getElementById('muteBtn');
+  
+const centerBtn = document.getElementById('centerBtn');
+  
+const catLabel = document.getElementById('catLabel');
+  
+const questionEl = document.getElementById('question');
+  
+const choicesEl = document.getElementById('choices');
+  
+const timerBar = document.getElementById('timerBar');
+  
+const timeLeftEl = document.getElementById('timeLeft');
+  
+const scoreEl = document.getElementById('score');
+  
+const livesEl = document.getElementById('lives');
+  
+const categoryListEl = document.getElementById('categoryList');
+  
+const streakEl = document.getElementById('streak');
+  
+const music = document.getElementById('music');
+  
+const sfxSpin = document.getElementById('sfxSpin');
+  
+const sfxRight = document.getElementById('sfxRight');
+  
+const sfxWrong = document.getElementById('sfxWrong');
+  
+
+  
+let state = {
+  
+  score:0, lives:3, streak:0, timePerQuestion:15, timer:null, timeLeft:0,
+  
+  currentPool:[], currentQuestion:null, awaitingAnswer:false, rotation:0,
+  
+  best: parseInt(localStorage.getItem('quiz_best')||'0',10), muted:false
+  
+};
+  
+if(document.getElementById('bestScore')) document.getElementById('bestScore').textContent = state.best;
+  
+
+  
+/* ===========================
+  
+   Build wheel SVG (font-size 14 aplicado)
+  
+   =========================== */
+  
+function buildWheel(){
+  
+  const size = 360, cx = size/2, cy = size/2, r = size/2 - 4;
+  
+  const slices = CATEGORIES.length;
+  
+  const angle = 360 / slices;
+  
+  wheelSvg.innerHTML = '';
+  
+  const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+  
+
+  
+  for(let i=0;i<slices;i++){
+  
+    const start = (i*angle) - 90;
+  
+    const end = ((i+1)*angle) - 90;
+  
+    const pathD = sectorPath(cx,cy,r,start,end);
+  
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  
+    path.setAttribute('d', pathD);
+  
+    path.setAttribute('fill', pickColor(i));
+  
+    path.setAttribute('stroke', 'rgba(0,0,0,0.06)');
+  
+    group.appendChild(path);
+  
+
+  
+    const mid = (start + end)/2;
+  
+    const rad = mid * Math.PI / 180;
+  
+    const tx = cx + Math.cos(rad) * (r * 0.62);
+  
+    const ty = cy + Math.sin(rad) * (r * 0.62);
+  
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+  
+    text.setAttribute('x', tx);
+  
+    text.setAttribute('y', ty);
+  
+    text.setAttribute('fill', '#021726');
+  
+    text.setAttribute('font-weight', '800');
+  
+    text.setAttribute('font-size', '14'); // ←←← FONTE MAIOR (14px)
+    text.setAttribute('text-anchor', 'middle');
+  
+    text.setAttribute('transform', `rotate(${mid} ${tx} ${ty})`);
+  
+    const tspan = document.createElementNS('http://www.w3.org/2000/svg','tspan');
+  
+    tspan.textContent = CATEGORIES[i];
+  
+    tspan.setAttribute('transform', `rotate(${-mid} ${tx} ${ty})`);
+  
+    text.appendChild(tspan);
+  
+    group.appendChild(text);
+  
+  }
+  
+
+  
+  wheelSvg.appendChild(group);
+  
+  wheelSvg._group = group;
+  
+}
+  
+function sectorPath(cx,cy,r,startAngle,endAngle){
+  
+  const start = polar(cx,cy,r,startAngle);
+  
+  const end = polar(cx,cy,r,endAngle);
+  
+  const large = (endAngle - startAngle) > 180 ? 1 : 0;
+  
+  return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${large} 1 ${end.x} ${end.y} Z`;
+  
+}
+  
+function polar(cx,cy,r,deg){ const a = deg * Math.PI / 180; return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) }; }
+  
+function pickColor(i){ const pal = ['#ffd166','#06d6a0','#118ab2','#ef476f','#9b5de5','#f6c90e']; return pal[i % pal.length]; }
+  
+buildWheel();
+  
+
+  
+/* ===========================
+  
+   Category pills (mantido idêntico)
+  
+   =========================== */
+  
+function buildCategoryPills(){
+  
+  categoryListEl.innerHTML = '';
+  
+  CATEGORIES.forEach(cat=>{
+  
+    const el = document.createElement('div');
+  
+    el.className = 'pill';
+  
+    el.style.padding = '8px 12px';
+  
+    el.style.borderRadius = '999px';
+  
+    el.style.background = 'rgba(255,255,255,0.02)';
+  
+    el.style.cursor = 'pointer';
+  
+    el.style.fontWeight = '700';
+  
+    el.textContent = cat;
+  
+    el.onclick = ()=>{ setPool(cat); loadQuestion(); };
+  
+    categoryListEl.appendChild(el);
+  
+  });
+  
+}
+  
+buildCategoryPills();
+  
+
+  
+/* ===========================
+  
+   Audio (mantido idêntico)
+  
+   =========================== */
+  
+function tryPlayMusic(){
+  
+  music.volume = 0.16;
+  
+  music.play().catch(()=>{ });
+  
+}
+  
+tryPlayMusic();
+  
+
+  
+/* ===========================
+  
+   Spin logic (PRECISA — com cálculo pós-rotação)
+  
+   =========================== */
+  
+let spinning = false;
+  
+spinBtn.addEventListener('click', spinWheel);
+  
+centerBtn.addEventListener('click', spinWheel);
+  
+
+  
+function spinWheel(){
+  
+  if(spinning || state.awaitingAnswer) return;
+  
+  spinning = true;
+  
+  spinBtn.disabled = true;
+  
+  againBtn.style.display = 'none';
+  
+  if(!state.muted){ sfxSpin.currentTime = 0; sfxSpin.play().catch(()=>{}); }
+  
+  const slices = CATEGORIES.length;
+  
+  const anglePer = 360 / slices;
+  
+  const spins = 4 + Math.floor(Math.random() * 4);
+  const randomAngle = Math.random() * 360;
+  
+  const rotationTarget = - (spins * 360 + randomAngle);
+  
+  const newRotation = state.rotation + rotationTarget;
+  
+  const group = wheelSvg._group;
+  
+  group.style.transition = 'transform 1900ms cubic-bezier(.17,.84,.44,1)';
+  
+  group.style.transform = `rotate(${newRotation}deg)`;
+  
+  state.rotation = newRotation;
+  
+  setTimeout(()=> {
+  
+    spinning = false;
+  
+    // 🔍 Cálculo preciso da categoria sob a seta após a rotação
+    const totalRotation = state.rotation % 360;
+    let closestIndex = 0;
+    let minDist = Infinity;
+    
+    for (let i = 0; i < slices; i++) {
+      let sliceAngle = (i * anglePer + anglePer/2 + totalRotation) % 360;
+      let distToPointer = Math.min(Math.abs(sliceAngle), Math.abs(360 - sliceAngle));
+      if (distToPointer < minDist) {
+        minDist = distToPointer;
+        closestIndex = i;
+      }
+    }
+    
+    const selectedCategory = CATEGORIES[closestIndex];
+    setPool(selectedCategory);
+    loadQuestion();
+  
+  }, 1950);
+  
+}
+  
+
+  
+/* ===========================
+  
+   Pool, load, answer, timer, HUD (mantidos idênticos)
+  
+   =========================== */
+  
+function setPool(cat){
+  
+  state.currentPool = QUESTIONS.filter(q=>q.cat === cat);
+  
+  catLabel.textContent = 'Categoria: ' + cat;
+  
+  Array.from(categoryListEl.children).forEach(n=> n.style.boxShadow = (n.textContent === cat) ? '0 8px 20px rgba(0,0,0,0.6)' : 'none');
+  
+}
+  
+
+  
+function loadQuestion(){
+  
+  stopTimer();
+  
+  if(!state.currentPool || state.currentPool.length === 0){
+  
+    questionEl.textContent = 'Sem perguntas nesta categoria.';
+  
+    choicesEl.innerHTML = '';
+  
+    state.awaitingAnswer = false;
+  
+    spinBtn.disabled = false;
+  
+    return;
+  
+  }
+  
+  const q = state.currentPool[Math.floor(Math.random()*state.currentPool.length)];
+  
+  state.currentQuestion = q;
+  
+  questionEl.textContent = q.q;
+  
+  choicesEl.innerHTML = '';
+  
+  q.opts.forEach((opt,i)=>{
+  
+    const btn = document.createElement('div');
+  
+    btn.className = 'choice';
+  
+    btn.textContent = String.fromCharCode(65+i)+'. '+opt;
+  
+    btn.onclick = ()=> selectAnswer(i, btn);
+  
+    choicesEl.appendChild(btn);
+  
+  });
+  
+  state.awaitingAnswer = true;
+  
+  spinBtn.disabled = true;
+  
+  startTimer();
+  
+}
+  
+
+  
+function selectAnswer(index, element){
+  
+  if(!state.awaitingAnswer) return;
+  
+  stopTimer();
+  
+  const q = state.currentQuestion;
+  
+  const nodes = choicesEl.querySelectorAll('.choice');
+  
+  nodes.forEach((n,i)=>{ n.style.pointerEvents = 'none'; if(i === q.a) n.classList.add('correct'); });
+  
+  if(index === q.a){
+  
+    state.score += 100 + (state.streak * 10);
+  
+    state.streak++;
+  
+    if(!state.muted){ sfxRight.currentTime = 0; sfxRight.play().catch(()=>{}); }
+  
+  } else {
+  
+    element.classList.add('wrong');
+  
+    state.lives = Math.max(0, state.lives - 1);
+  
+    state.streak = 0;
+  
+    if(!state.muted){ sfxWrong.currentTime = 0; sfxWrong.play().catch(()=>{}); }
+  
+  }
+  
+  updateHUD();
+  
+  state.awaitingAnswer = false;
+  
+  againBtn.style.display = state.lives > 0 ? 'inline-block' : 'none';
+  
+  spinBtn.disabled = state.lives <= 0;
+  
+  setTimeout(()=>{ if(state.lives <= 0) endGame(); },700);
+  
+}
+  
+againBtn.addEventListener('click', ()=>{ againBtn.style.display='none'; spinBtn.disabled=false; });
+  
+
+  
+function startTimer(){
+  
+  state.timeLeft = state.timePerQuestion;
+  
+  timerBar.style.width = '100%';
+  
+  timeLeftEl.textContent = state.timeLeft;
+  
+  stopTimer();
+  
+  state.timer = setInterval(()=>{
+  
+    state.timeLeft -= 0.2;
+  
+    if(state.timeLeft <= 0){ state.timeLeft = 0; timeLeftEl.textContent = 0; stopTimer(); onTimeout(); return; }
+  
+    timeLeftEl.textContent = Math.ceil(state.timeLeft);
+  
+    const pct = Math.max(0, state.timeLeft / state.timePerQuestion * 100);
+  
+    timerBar.style.width = pct + '%';
+  
+  },200);
+  
+}
+  
+function stopTimer(){ if(state.timer){ clearInterval(state.timer); state.timer = null; } }
+  
+function onTimeout(){
+  
+  const q = state.currentQuestion;
+  
+  const nodes = choicesEl.querySelectorAll('.choice');
+  
+  nodes.forEach((n,i)=>{ n.style.pointerEvents='none'; if(i === q.a) n.classList.add('correct'); });
+  
+  state.lives = Math.max(0, state.lives - 1);
+  
+  state.streak = 0;
+  
+  if(!state.muted){ sfxWrong.currentTime = 0; sfxWrong.play().catch(()=>{}); }
+  
+  updateHUD();
+  
+  state.awaitingAnswer = false;
+  
+  againBtn.style.display = state.lives > 0 ? 'inline-block' : 'none';
+  
+  spinBtn.disabled = state.lives <= 0;
+  
+  if(state.lives <= 0) endGame();
+  
+}
+  
+
+  
+function updateHUD(){
+  
+  scoreEl.textContent = state.score;
+  
+  livesEl.textContent = state.lives;
+  
+  streakEl.textContent = state.streak;
+  
+  if(state.score > state.best){ state.best = state.score; localStorage.setItem('quiz_best', state.best); }
+  
+}
+  
+function resetGame(){
+  
+  stopTimer();
+  
+  state.score = 0; state.lives = 3; state.streak = 0; state.awaitingAnswer = false; state.currentPool = []; state.currentQuestion = null;
+  
+  state.rotation = 0;
+  
+  if(wheelSvg._group){ wheelSvg._group.style.transition = 'transform 350ms ease'; wheelSvg._group.style.transform = 'rotate(0deg)'; }
+  
+  catLabel.textContent = 'Categoria: —';
+  
+  questionEl.textContent = 'Gire a roleta para receber uma pergunta.';
+  
+  choicesEl.innerHTML = '';
+  
+  againBtn.style.display = 'none';
+  
+  spinBtn.disabled = false;
+  
+  updateHUD();
+  
+}
+  
+document.getElementById('restartBtn').addEventListener('click', resetGame);
+  
+function endGame(){
+  
+  stopTimer();
+  
+  questionEl.textContent = '🏁 Fim de jogo — você perdeu todas as vidas.';
+  
+  choicesEl.innerHTML = `<div style="padding:12px;color:rgba(255,255,255,0.9)">Pontuação final: ${state.score}. Clique em Reiniciar para tentar novamente.</div>`;
+  
+  spinBtn.disabled = true;
+  
+  againBtn.style.display = 'none';
+  
+}
+  
+
+  
+/* ===========================
+  
+   Init (mantido idêntico)
+  
+   =========================== */
+  
+function init(){
+  
+  buildWheel();
+  
+  buildCategoryPills();
+  
+  updateHUD();
+  
+  try{ music.volume = 0.16; music.play().catch(()=>{}); }catch(e){}
+  
+  muteBtn.addEventListener('click', ()=>{ state.muted = !state.muted; if(state.muted){ music.pause(); muteBtn.textContent='🔇'; } else { music.play().catch(()=>{}); muteBtn.textContent='🔊'; } });
+  
+  window.addEventListener('keydown', (e)=>{ if(e.code === 'Space'){ e.preventDefault(); spinBtn.click(); } if(e.key.toLowerCase() === 'm'){ muteBtn.click(); } if(e.key.toLowerCase() === 'r'){ resetGame(); } });
+  
+}
+  
+init();
+  
+</script></body></html>
